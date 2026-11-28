@@ -41,24 +41,56 @@ def escribir_producto(carpeta, clave, archivo):
 
 
 def escribir_indice(carpeta, presentes):
+    """Página de entrada del cliente: qué usar, en qué orden y cada cuánto."""
+    etiqueta = {"sistema": "Empieza aquí", "panel": "Úsalo cada día"}
+    if len(presentes) == 1:
+        etiqueta = {presentes[0]: "Tu herramienta"}
     tarjetas = "".join(
-        f'<a class="t" href="{PRODUCTOS[p][0]}"><b>{PRODUCTOS[p][1]}</b><span>{PRODUCTOS[p][2]}</span></a>'
+        f'<a class="t" href="{PRODUCTOS[p][0].replace(".html", "")}"><span class="tag">{etiqueta[p]}</span>'
+        f'<b>{PRODUCTOS[p][1]}</b><span>{PRODUCTOS[p][2]}</span><span class="go">Abrir →</span></a>'
         for p in ("sistema", "panel") if p in presentes)
+    ritmo = []
+    if "sistema" in presentes:
+        ritmo.append(("Semanas 1 a 4", "Sistema 30 Días", "Arma tu proceso, tu pipeline y tus cuotas, una tarea a la vez."))
+    if "panel" in presentes:
+        ritmo.append(("Todos los días · 10 segundos", "Panel Comercial", "Registra cada venta y mira cómo vas contra tu meta."))
+    if len(presentes) == 2:
+        ritmo.append(("Cada lunes · 15 minutos", "Sistema 30 Días → Control", "Revisa el semáforo y fija tus compromisos de la semana."))
+    filas = "".join(
+        f'<li><span class="cu">{c}</span><b>{q}</b><span>{d}</span></li>' for c, q, d in ritmo)
     (carpeta / "index.html").write_text(f"""<!doctype html><html lang="es-MX"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Tus herramientas · SYNKA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tus herramientas · SYNKA</title>
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#002B49">
 <link rel="icon" href="/assets/logo/favicon-32.svg" type="image/svg+xml">
 <style>
 @font-face{{font-family:'Archivo';font-weight:300 700;font-display:swap;src:url('/assets/fonts/archivo-var-latin.woff2') format('woff2')}}
-:root{{color-scheme:light dark;--bg:#EEF1F4;--s:#fff;--fg:#002B49;--m:#4A6B84;--l:#DCE2E8;--a:#00C9B7}}
+@font-face{{font-family:'IBM Plex Mono';font-weight:400 500;font-display:swap;src:url('/assets/fonts/plexmono-400-latin.woff2') format('woff2')}}
+:root{{color-scheme:light dark;--navy:#002B49;--bg:#EEF1F4;--s:#fff;--fg:#002B49;--m:#4A6B84;--l:#DCE2E8;--a:#00C9B7;--on:#00221C;--steel:#8FB4C9}}
 @media(prefers-color-scheme:dark){{:root{{--bg:#01213A;--s:#002B49;--fg:#fff;--m:#8FB4C9;--l:#123A57}}}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 'Archivo',Arial,sans-serif}}
-main{{max-width:560px;margin:0 auto;padding:32px 16px}}h1{{font-size:26px;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}}
-p{{color:var(--m);margin:0 0 24px}}.t{{display:grid;gap:4px;background:var(--s);border:1px solid var(--l);border-left:4px solid var(--a);padding:16px;margin-bottom:12px;color:inherit;text-decoration:none;min-height:44px}}
-.t span{{color:var(--m);font-size:14px}}.t:focus-visible{{outline:3px solid #0F6FD1;outline-offset:2px}}.n{{font-size:13px;color:var(--m);margin-top:24px}}
-</style></head><body><main><h1>Tus herramientas SYNKA</h1>
-<p>Guarda esta página en tu pantalla de inicio. Es tu enlace personal: no lo compartas.</p>
-{tarjetas}
+header{{background:var(--navy);color:#fff;padding:max(14px,env(safe-area-inset-top)) 16px 14px}}
+header div{{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}}
+header img{{width:28px;height:28px}}header b{{letter-spacing:.035em;font-size:17px}}
+header span{{font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}}
+main{{max-width:560px;margin:0 auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}}
+h1{{font-size:28px;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px;text-wrap:balance}}
+h2{{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--m);margin:28px 0 12px}}
+p{{margin:0 0 8px;color:var(--m)}}
+.t{{display:grid;gap:4px;background:var(--s);border:1px solid var(--l);border-left:4px solid var(--a);padding:16px;margin-bottom:12px;color:inherit;text-decoration:none;min-height:44px}}
+.t b{{font-size:19px;letter-spacing:-.01em}}.t span{{color:var(--m);font-size:14.5px}}
+.t .tag{{justify-self:start;background:var(--a);color:var(--on);font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px}}
+.t .go{{color:var(--fg);font-weight:600;margin-top:4px}}.t:focus-visible{{outline:3px solid #0F6FD1;outline-offset:2px}}
+ol{{list-style:none;margin:0;padding:0;display:grid;gap:0;background:var(--s);border:1px solid var(--l)}}
+li{{display:grid;gap:2px;padding:14px 16px;border-top:1px solid var(--l)}}li:first-child{{border-top:0}}
+li .cu{{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--m)}}
+li span:last-child{{color:var(--m);font-size:14.5px}}
+.n{{font-size:13px;margin-top:20px}}
+</style></head><body>
+<header><div><img src="/assets/logo/isotipo-negativo.svg" alt=""><b>SYNKA</b><span>Sistema comercial</span></div></header>
+<main><h1>Tus herramientas</h1>
+<p>Guarda esta página en la pantalla de inicio de tu teléfono. Es tu enlace personal: no lo compartas.</p>
+<h2>Cómo usarlas</h2><ol>{filas}</ol>
+<h2>Tus herramientas</h2>{tarjetas}
 <p class="n">Tus datos se guardan en este dispositivo. Descarga tu respaldo desde la herramienta cada semana.</p></main></body></html>
 """, encoding="utf-8")
 
@@ -106,4 +138,5 @@ def main():
         sys.exit(__doc__)
 
 
-main()
+if __name__ == "__main__":
+    main()
