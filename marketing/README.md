@@ -17,6 +17,7 @@ Este directorio es el paquete de trabajo del equipo de marketing.
 | [`04-anuncios.md`](04-anuncios.md) | Meta Ads y Google Ads: segmentación, textos, reglas de apagado |
 | [`05-nurture.md`](05-nurture.md) | Secuencia de 4 mensajes después del Radar, por división |
 | [`06-alianzas-y-perfiles.md`](06-alianzas-y-perfiles.md) | Perfil de Empresa en Google, alianzas con contadores/abogados/cámaras |
+| [`07-perfil-de-negocio-google.md`](07-perfil-de-negocio-google.md) | Ficha del Perfil de Empresa en Google lista para pegar: campos, servicios, publicaciones, preguntas, reseñas y mi opinión |
 | [`perfiles-instagram.md`](perfiles-instagram.md) | Biografías, enlaces con UTM y limpieza del contenido de la marca anterior en las dos cuentas de Instagram |
 | [`guiones-reels.md`](guiones-reels.md) | 7 guiones de reels para grabar en una sola sesión |
 | [`calendario/`](calendario/) | **Calendario del mes de lanzamiento:** `semana-1.md` a `semana-4.md` con texto listo para copiar, y un CSV para importar |
