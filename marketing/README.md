@@ -12,6 +12,7 @@ Este directorio es el paquete de trabajo del equipo de marketing.
 | Archivo | Para qué sirve |
 |---|---|
 | [`07-motor-de-clientes.md`](07-motor-de-clientes.md) | **Cómo el contenido se convierte en clientes:** rutina diaria de 60 min, red cálida, hoja de oferta, conversación de 30 min, seguimiento y tablero semanal |
+| [`08-posicionamiento-y-mensajes.md`](08-posicionamiento-y-mensajes.md) | **Posicionamiento y mensajes:** a quién se le habla, frente a qué alternativa, frases de 10/30/60 segundos, mensajes por etapa, objeciones, escalera de oferta (por definir) y qué no decir. |
 | [`plan-de-contenido.md`](plan-de-contenido.md) | **Plan de contenido de SYNKA y de la marca personal:** estrategia, pilares, ritmo, calendario de 12 semanas, KPIs |
 | [`banco-de-publicaciones.md`](banco-de-publicaciones.md) | Texto listo para copiar de las semanas 5 a 12 (dic–ene) |
 | [`01-medicion-y-setup.md`](01-medicion-y-setup.md) | Lo que bloquea todo: GA4, Search Console, UTM, hoja de leads, aviso de privacidad |
