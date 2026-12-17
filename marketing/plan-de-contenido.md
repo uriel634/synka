@@ -122,7 +122,7 @@ Piezas marcadas **(listo)** ya están redactadas. El resto está en el banco con
 
 Regla para cada artículo: portada, resumen destacado, pasos numerados, preguntas frecuentes (schema FAQPage), enlace interno al Radar y a la división, entrada en `sitemap.xml` y `llms.txt`.
 
-### Artículo de Control: ya redactado, sin publicar
+### Artículo de Control: publicado el 17 dic 2026 (pasos 1 a 5 hechos; falta pedir la indexación en Search Console)
 
 `blog/numeros-que-un-dueno-debe-ver-sin-preguntar.html` está listo (con portada), pero queda **sin indexar y sin enlazar** para que no salga antes del 7 de dic. El día de la publicación:
 
