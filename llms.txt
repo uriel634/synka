@@ -12,6 +12,9 @@ SYNKA trabaja la empresa completa en seis divisiones y las instala, no solo entr
 - [SYNKA Personas](https://synka.mx/soluciones/personas): responsabilidades, desempeño y equipo.
 - [SYNKA Control](https://synka.mx/soluciones/control): indicadores y toma de decisiones.
 
+## Para quién
+- [Comercializadoras y distribuidoras](https://synka.mx/consultoria-comercializadoras-distribuidoras): consultoría de procesos para comercializadoras, distribuidoras, importadoras, mayoristas y fabricantes del Estado de México y la Ciudad de México.
+
 ## Diagnósticos gratuitos
 - [Radar SYNKA](https://synka.mx/diagnostico/radar): 21 preguntas que miden dónde se concentra la dependencia del dueño.
 - [Diagnóstico Comercial](https://synka.mx/diagnostico/comercial): evaluación de la dependencia en el área de ventas.
